@@ -1,0 +1,12 @@
+HELDER logo
+
+logo-kleur.png       woordmerk, blauw met groene stip, transparant
+logo-zwart.png       woordmerk zwart, transparant
+logo-wit.png         woordmerk wit, transparant (voor donkere achtergrond)
+
+icoon-rond-kleur.png rond icoon in kleur
+icoon-rond-zwart.png rond icoon zwart
+icoon-rond-wit.png   rond icoon wit
+
+banner-zwart.png     breed, zwart logo op wit
+banner-wit.png       breed, wit logo op zwart
