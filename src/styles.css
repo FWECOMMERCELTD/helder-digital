@@ -1,0 +1,548 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f7f4;
+  --color-card: #ffffff;
+  --color-ink: #25332e;
+  --color-muted: #68716c;
+  --color-accent: #4169df;
+  --color-accent-soft: #e9effb;
+  --color-line: #e6e8e3;
+  --color-stone: #d9d8d0;
+  --color-on-accent: #ffffff;
+  --color-paper-dim: color-mix(in srgb, #f7f7f4 72%, #25332e);
+  --color-line-inverse: color-mix(in srgb, #f7f7f4 38%, transparent);
+  --color-sand: #f6e6d4;
+  --color-sage: #e4f0e6;
+  --color-warm: #e39a62;
+  --color-warm-soft: #f8ebdd;
+  --color-honey: #f0c24b;
+
+  --font-sans: "DM Sans", "Segoe UI", sans-serif;
+  --font-display: "Manrope", "DM Sans", sans-serif;
+  --font-heavy: "Inter", "Manrope", sans-serif;
+  --font-serif: "Libre Baskerville", Georgia, serif;
+  --font-narrow: "Archivo Narrow", "Arial Narrow", sans-serif;
+  --font-cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 80;
+    transform: translateY(-200%);
+    background: var(--color-card);
+    color: var(--color-ink);
+    padding: 0.5rem 0.75rem;
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .press,
+    .press:active,
+    .floaty,
+    .settle,
+    .typewrite,
+    .type-result,
+    .lift,
+    .lift:hover {
+      scale: 1;
+      transform: none;
+      animation: none;
+      transition: none;
+    }
+
+    .typewrite {
+      width: auto;
+      border-right: 0;
+    }
+  }
+}
+
+@layer utilities {
+  .press {
+    transition: scale 150ms ease-out;
+  }
+
+  .press:active {
+    scale: 0.96;
+  }
+
+  .lift {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .rise > li {
+    animation: enter 0.55s ease both;
+  }
+
+  .rise > li:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .rise > li:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .rise > li:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+
+  .band {
+    overflow: hidden;
+  }
+
+  .band-track {
+    display: flex;
+    width: max-content;
+    animation: band 46s linear infinite;
+  }
+
+  .band:hover .band-track {
+    animation-play-state: paused;
+  }
+
+  .band-slow .band-track {
+    animation-duration: 80s;
+  }
+
+  @media (max-width: 1023px) {
+    .band {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .band::-webkit-scrollbar {
+      display: none;
+    }
+
+    .band-track {
+      animation: none;
+    }
+
+    .band-track > div:last-child {
+      display: none;
+    }
+
+    .band-slow {
+      overflow: hidden;
+      scroll-snap-type: none;
+    }
+
+    .band-slow .band-track {
+      animation: band 80s linear infinite;
+    }
+
+    .band-slow .band-track > div:last-child {
+      display: flex;
+    }
+  }
+
+  .typewrite {
+    display: inline-block;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #1a73e8;
+    animation: typewrite 2.4s steps(18, end) 0.4s forwards;
+  }
+
+  .type-result {
+    animation: settle 0.6s ease-out 2.6s both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .typewrite {
+      width: auto;
+      animation: none;
+      border-right: 0;
+    }
+
+    .type-result {
+      animation: none;
+    }
+  }
+
+  .site-scroll {
+    animation: site-loop 28s linear infinite;
+  }
+
+  .wave-drift {
+    animation: wave-drift 22s linear infinite;
+  }
+
+  .offer-pane {
+    animation: offer-fade 0.35s ease;
+  }
+
+  .process-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, #f7f7f4 12%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, #f7f7f4 12%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    height: 3px;
+    width: 100%;
+    transform-origin: 0 50%;
+    background: var(--color-accent);
+    animation: grow linear;
+    animation-timeline: scroll(root block);
+  }
+
+  .reveal-title {
+    overflow: visible;
+    animation: wipe 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .case-frame {
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+
+  .case-drift {
+    transform: scale(1.08);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .enter,
+  .enter-left,
+  .enter-right,
+  .service-row,
+  .draw-line,
+  .case-drift,
+  .hero-drift,
+  .journey > li,
+  .rise > li {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+  }
+
+  .enter {
+    animation-name: enter;
+    animation-range: entry 0% cover 32%;
+  }
+
+  .service-row:nth-child(even) {
+    animation-name: enter-right;
+    animation-range: entry 0% cover 34%;
+  }
+
+  .service-row:nth-child(odd) {
+    animation-name: enter-left;
+    animation-range: entry 0% cover 34%;
+  }
+
+  .enter-left {
+    animation-name: enter-left;
+    animation-range: entry 0% cover 36%;
+  }
+
+  .enter-right {
+    animation-name: enter-right;
+    animation-range: entry 8% cover 42%;
+  }
+
+  .journey > li {
+    animation-name: enter;
+  }
+
+  .journey > li:nth-child(1) {
+    animation-range: entry 0% cover 26%;
+  }
+
+  .journey > li:nth-child(2) {
+    animation-range: entry 6% cover 34%;
+  }
+
+  .journey > li:nth-child(3) {
+    animation-range: entry 12% cover 42%;
+  }
+
+  .journey > li:nth-child(4) {
+    animation-range: entry 18% cover 50%;
+  }
+
+  .rise > li {
+    animation-name: enter;
+    animation-delay: 0s;
+  }
+
+  .rise > li:nth-child(1) {
+    animation-range: entry 0% cover 24%;
+  }
+
+  .rise > li:nth-child(2) {
+    animation-range: entry 6% cover 32%;
+  }
+
+  .rise > li:nth-child(3) {
+    animation-range: entry 12% cover 40%;
+  }
+
+  .rise > li:nth-child(4) {
+    animation-range: entry 16% cover 46%;
+  }
+
+  .draw-line {
+    transform-origin: left center;
+    animation-name: draw;
+    animation-range: entry 12% cover 48%;
+  }
+
+  .case-drift {
+    animation-name: drift;
+    animation-range: cover 0% cover 100%;
+  }
+
+  .hero-drift {
+    animation-name: hero-drift;
+    animation-range: exit 0% exit 80%;
+  }
+
+  .service-thread {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: thread linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 80%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress,
+  .reveal-title,
+  .enter,
+  .enter-left,
+  .enter-right,
+  .service-row,
+  .draw-line,
+  .case-drift,
+  .hero-drift,
+  .journey > li,
+  .rise > li,
+  .tick,
+  .band-track,
+  .site-scroll,
+  .wave-drift,
+  .offer-pane {
+    animation: none;
+    transform: none;
+  }
+
+  .tick {
+    stroke-dashoffset: 0;
+  }
+
+  .service-thread {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enter-left {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.14) translateY(7%);
+  }
+  to {
+    transform: scale(1.04) translateY(-7%);
+  }
+}
+
+@keyframes thread {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-drift {
+  to {
+    transform: translateY(-36px);
+  }
+}
+
+@keyframes band {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes typewrite {
+  to {
+    width: var(--type-ch, 16ch);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes offer-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wave-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes site-loop {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
