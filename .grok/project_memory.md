@@ -1,1 +1,0 @@
-- Helder Digital voor website/webshop/care-kant. Expora voor content/video/LinkedIn-kant. Beide onder dezelfde onderneming. Expora wordt de officiële bedrijfsnaam (meest professioneel). Deadline: 8 februari 2026 alles in orde om beide gelijktijdig te starten. Expora.be is vrij. [2026-12-17]
