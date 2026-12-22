@@ -490,7 +490,7 @@ export const nl: SiteCopy = {
   casesPage: {
     eyebrow: "Cases",
     title: "Werk waar de digitale aanwezigheid samenkomt.",
-    lead: "Twee projecten.",
+    lead: "Drie projecten.",
     all: "Alles",
     filters: [
       { id: "websites", label: "Websites" },

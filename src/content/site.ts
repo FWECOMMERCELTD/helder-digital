@@ -54,7 +54,7 @@ const SERVICE_SLUGS: ServiceSlug[] = [
   "automation",
 ];
 
-const CASE_SLUGS: CaseSlug[] = ["officina-di-nando", "kastor"];
+const CASE_SLUGS: CaseSlug[] = ["officina-di-nando", "kastor", "zondagsgevoel"];
 
 export function allPairs(): Pair[] {
   return [

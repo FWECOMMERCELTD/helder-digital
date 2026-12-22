@@ -489,7 +489,7 @@ export const en: SiteCopy = {
   casesPage: {
     eyebrow: "Work",
     title: "Projects where the digital presence comes together.",
-    lead: "Two projects.",
+    lead: "Three projects.",
     all: "All",
     filters: [
       { id: "websites", label: "Websites" },

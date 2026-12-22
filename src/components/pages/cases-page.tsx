@@ -24,15 +24,15 @@ const briefs: Record<string, { nl: string; en: string }> = {
     en: "A shop and a brand for a castor-oil label. The site runs from the homepage through to the sales page.",
   },
   zondagsgevoel: {
-    nl: "Zondagsgevoel stuurt elke zondag een nieuwsbrief, geschreven voor vrouwen die hun zondag graag rustig en verzorgd beginnen. Inkijk op aanvraag.",
-    en: "Zondagsgevoel sends a newsletter every Sunday, written for women who like to start the day calmly and with care. A look is available on request.",
+    nl: "Een nieuwsbrief elke zondag, voor wie de dag rustig begint. De site is hier bewaard.",
+    en: "A newsletter every Sunday, for people who like a quiet start to the day. The site is kept here.",
   },
 };
 
 export function CasesPage({ locale }: { locale: Locale }) {
   const copy = getCopy(locale);
   const nl = locale === "nl";
-  const shown = copy.cases.filter((item) => item.slug !== "zondagsgevoel");
+  const shown = copy.cases;
   const [open, setOpen] = useState<string | null>(null);
   const project = shown.find((item) => item.slug === open) ?? null;
 
@@ -58,7 +58,7 @@ export function CasesPage({ locale }: { locale: Locale }) {
           <h1 className="mt-8 max-w-3xl font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
             {copy.casesPage.title}
           </h1>
-          <ul className="mx-auto mt-16 grid max-w-3xl items-center gap-14 sm:grid-cols-2">
+          <ul className="mt-16 grid items-center gap-14 sm:grid-cols-3">
             {shown.map((item) => {
               const logo = logos[item.slug];
               return (
@@ -112,6 +112,11 @@ export function CasesPage({ locale }: { locale: Locale }) {
             {project.slug === "kastor" ? (
               <div className="min-h-0 flex-1 overflow-y-auto bg-[#f6f1e8]">
                 <img src="/images/proof/kastor-scroll.jpg" alt="" className="mx-auto block w-full max-w-3xl" />
+              </div>
+            ) : null}
+            {project.slug === "zondagsgevoel" ? (
+              <div className="min-h-0 flex-1 overflow-y-auto bg-[#f3eee6]">
+                <img src="/images/proof/zondagsgevoel-scroll.jpg" alt="" className="mx-auto block w-full max-w-3xl" />
               </div>
             ) : null}
           </div>
