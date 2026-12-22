@@ -19,8 +19,8 @@ function Chrome({ url, children, className = "" }: { url: string; children: Reac
 export function HeroStage({ locale }: { locale: Locale }) {
   const label =
     locale === "nl"
-      ? "Officina Di Nando op een laptop en een telefoon"
-      : "Officina Di Nando on a laptop and a phone";
+      ? "Kastor op een laptop en een telefoon"
+      : "Kastor on a laptop and a phone";
   return (
     <div className="relative mx-auto h-[340px] w-full sm:h-[430px] lg:h-[520px]" role="img" aria-label={label}>
       <div className="pointer-events-none absolute top-[8%] right-[6%] h-[70%] w-[78%] rounded-[40%] bg-[#4169df]/20 blur-3xl" />
@@ -31,8 +31,8 @@ export function HeroStage({ locale }: { locale: Locale }) {
           <div className="rounded-t-[1.05rem] bg-[#16181c] p-[8px] pb-0 shadow-[0_40px_60px_-28px_rgba(16,20,28,0.7)]">
             <div className="relative h-[188px] overflow-hidden rounded-t-[0.55rem] bg-[#0c0d10] sm:h-[248px] lg:h-[300px]">
               <div className="site-scroll">
-                <img src="/images/proof/officina-full.jpg" alt="" className="block w-full" />
-                <img src="/images/proof/officina-full.jpg" alt="" className="block w-full" />
+                <img src="/images/proof/kastor-scroll.jpg" alt="" className="block w-full" />
+                <img src="/images/proof/kastor-scroll.jpg" alt="" className="block w-full" />
               </div>
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent" />
             </div>
@@ -51,8 +51,8 @@ export function HeroStage({ locale }: { locale: Locale }) {
             <div className="relative h-[200px] overflow-hidden rounded-[1.05rem] bg-black sm:h-[250px] lg:h-[286px]">
               <span className="absolute top-1.5 left-1/2 z-10 h-[5px] w-10 -translate-x-1/2 rounded-full bg-black" />
               <div className="site-scroll [animation-delay:-14s]">
-                <img src="/images/proof/officina-full.jpg" alt="" className="block w-full" />
-                <img src="/images/proof/officina-full.jpg" alt="" className="block w-full" />
+                <img src="/images/proof/kastor-scroll.jpg" alt="" className="block w-full" />
+                <img src="/images/proof/kastor-scroll.jpg" alt="" className="block w-full" />
               </div>
             </div>
           </div>
