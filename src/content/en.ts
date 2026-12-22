@@ -489,7 +489,7 @@ export const en: SiteCopy = {
   casesPage: {
     eyebrow: "Work",
     title: "Projects where the digital presence comes together.",
-    lead: "Three projects.",
+    lead: "Two projects.",
     all: "All",
     filters: [
       { id: "websites", label: "Websites" },
@@ -538,8 +538,8 @@ export const en: SiteCopy = {
         "Shopify shop and product presentation.",
         "Digital marketing for the owned brand.",
       ],
-      note: "HELDER’s own project. A look is available on request.",
-      visualNote: "A look is available on request.",
+      note: "HELDER’s own project.",
+      visualNote: "The site, from the homepage through to the sales page.",
       services: ["web-design", "marketing"],
       site: "https://kastorcare.com",
       visual: "shop",

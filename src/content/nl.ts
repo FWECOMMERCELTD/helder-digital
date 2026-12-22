@@ -490,7 +490,7 @@ export const nl: SiteCopy = {
   casesPage: {
     eyebrow: "Cases",
     title: "Werk waar de digitale aanwezigheid samenkomt.",
-    lead: "Drie projecten.",
+    lead: "Twee projecten.",
     all: "Alles",
     filters: [
       { id: "websites", label: "Websites" },
@@ -540,8 +540,8 @@ export const nl: SiteCopy = {
         "Shopify-webshop en productpresentatie.",
         "Digitale marketing rond het eigen merk.",
       ],
-      note: "Eigen project van HELDER. Inkijk op aanvraag.",
-      visualNote: "Inkijk op aanvraag.",
+      note: "Eigen project van HELDER.",
+      visualNote: "De site, van homepage tot verkooppagina.",
       services: ["web-design", "marketing"],
       site: "https://kastorcare.com",
       visual: "shop",

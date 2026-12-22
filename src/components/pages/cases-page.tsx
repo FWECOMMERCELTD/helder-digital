@@ -20,8 +20,8 @@ const briefs: Record<string, { nl: string; en: string }> = {
     en: "Logo, website, business cards and branding. The site is still live.",
   },
   kastor: {
-    nl: "KASTOR is een merk rond castorolie. De webshop en de branding zijn opgebouwd met een indeling die de verkoop draagt, en met aandacht voor het volledige pad tot de bestelling. Inkijk op aanvraag.",
-    en: "KASTOR is a castor-oil brand. The shop and the branding are built around a layout that supports the sale, with the full path to an order in mind. A look is available on request.",
+    nl: "Webshop en branding voor een merk rond castorolie. De site loopt van de homepage tot de verkooppagina.",
+    en: "A shop and a brand for a castor-oil label. The site runs from the homepage through to the sales page.",
   },
   zondagsgevoel: {
     nl: "Zondagsgevoel stuurt elke zondag een nieuwsbrief, geschreven voor vrouwen die hun zondag graag rustig en verzorgd beginnen. Inkijk op aanvraag.",
@@ -32,8 +32,9 @@ const briefs: Record<string, { nl: string; en: string }> = {
 export function CasesPage({ locale }: { locale: Locale }) {
   const copy = getCopy(locale);
   const nl = locale === "nl";
+  const shown = copy.cases.filter((item) => item.slug !== "zondagsgevoel");
   const [open, setOpen] = useState<string | null>(null);
-  const project = copy.cases.find((item) => item.slug === open) ?? null;
+  const project = shown.find((item) => item.slug === open) ?? null;
 
   useEffect(() => {
     if (!open) return;
@@ -57,8 +58,8 @@ export function CasesPage({ locale }: { locale: Locale }) {
           <h1 className="mt-8 max-w-3xl font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">
             {copy.casesPage.title}
           </h1>
-          <ul className="mt-16 grid items-center gap-14 sm:grid-cols-3">
-            {copy.cases.map((item) => {
+          <ul className="mx-auto mt-16 grid max-w-3xl items-center gap-14 sm:grid-cols-2">
+            {shown.map((item) => {
               const logo = logos[item.slug];
               return (
                 <li key={item.slug} className="flex h-28 items-center justify-center">
@@ -86,10 +87,10 @@ export function CasesPage({ locale }: { locale: Locale }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="case-title"
-            className={`flex w-full flex-col overflow-hidden rounded-[1.4rem] bg-white shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)] ${project.slug === "officina-di-nando" ? "h-[min(92vh,900px)] max-w-5xl" : "max-w-lg"}`}
+            className="flex h-[min(92vh,900px)] w-full max-w-5xl flex-col overflow-hidden rounded-[1.4rem] bg-white shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)]"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className={`flex items-start justify-between gap-4 px-5 py-5 ${project.slug === "officina-di-nando" ? "border-b border-black/5" : ""}`}>
+            <div className="flex items-start justify-between gap-4 border-b border-black/5 px-5 py-5">
               <div>
                 <h2 id="case-title" className="font-display text-xl font-semibold tracking-tight">
                   {project.name}
@@ -107,6 +108,11 @@ export function CasesPage({ locale }: { locale: Locale }) {
             </div>
             {project.slug === "officina-di-nando" && project.site ? (
               <iframe title={project.name} src={project.site} className="min-h-0 w-full flex-1 bg-white" />
+            ) : null}
+            {project.slug === "kastor" ? (
+              <div className="min-h-0 flex-1 overflow-y-auto bg-[#f6f1e8]">
+                <img src="/images/proof/kastor-scroll.jpg" alt="" className="mx-auto block w-full max-w-3xl" />
+              </div>
             ) : null}
           </div>
         </div>
