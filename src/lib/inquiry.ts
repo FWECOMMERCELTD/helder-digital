@@ -1,5 +1,4 @@
 import { INQUIRY_EMAIL } from "@/content/site";
-import { createServerFn } from "@tanstack/react-start";
 
 export type InquiryInput = {
   name: string;
@@ -23,71 +22,40 @@ function clean(value: string | undefined, max = 500) {
   return (value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
 }
 
-export const sendInquiry = createServerFn({ method: "POST" })
-  .validator((data: InquiryInput) => data)
-  .handler(async ({ data }): Promise<InquiryResult> => {
-    const name = clean(data.name, 120);
-    const email = clean(data.email, 180);
-    const message = clean(data.message, 4000);
-    if (data.honey) return { ok: true };
-    if (name.length < 2 || message.length < 8 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return { ok: false, reason: "invalid" };
-    }
+/** Posts the quote form to Netlify Forms. The inbox is set in the Netlify dashboard. */
+export async function sendInquiry({ data }: { data: InquiryInput }): Promise<InquiryResult> {
+  const name = clean(data.name, 120);
+  const email = clean(data.email, 180);
+  const message = clean(data.message, 4000);
+  if (data.honey) return { ok: true };
+  if (name.length < 2 || message.length < 8 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { ok: false, reason: "invalid" };
+  }
 
-    const key = process.env.RESEND_API_KEY;
-    const from = process.env.CONTACT_FROM_EMAIL;
-    const to = INQUIRY_EMAIL;
-    const subject = `HELDER · ${data.mode === "quote" ? "offerte" : "kennismaking"} · ${name}`;
+  const body = new URLSearchParams();
+  body.set("form-name", "offerte");
+  body.set("name", name);
+  body.set("email", email);
+  body.set("company", clean(data.company));
+  body.set("phone", clean(data.phone));
+  body.set("service", clean(data.service));
+  body.set("website", clean(data.website));
+  body.set("sector", clean(data.sector));
+  body.set("budget", clean(data.budget));
+  body.set("message", message);
+  body.set("honey", "");
+  body.set("_replyto", email);
+  body.set("to", INQUIRY_EMAIL);
 
-    const body = [
-      `HELDER Digital — ${data.mode === "quote" ? "offerte" : "kennismaking"}`,
-      `Naam: ${name}`,
-      `E-mail: ${email}`,
-      `Onderneming: ${clean(data.company) || "—"}`,
-      `Telefoon: ${clean(data.phone) || "—"}`,
-      `Dienst: ${clean(data.service) || "—"}`,
-      `Website: ${clean(data.website) || "—"}`,
-      `Sector: ${clean(data.sector) || "—"}`,
-      `Budget: ${clean(data.budget) || "—"}`,
-      "",
-      message,
-    ].join("\n");
-
-    if (key && from) {
-      const response = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${key}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from,
-          to: [to],
-          reply_to: email,
-          subject,
-          text: body,
-        }),
-      });
-      if (!response.ok) return { ok: false, reason: "failed" };
-      return { ok: true };
-    }
-
-    const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+  try {
+    const response = await fetch("/offerte.html", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        message: body,
-        _subject: subject,
-        _replyto: email,
-        _template: "box",
-      }),
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body,
     });
-
     if (!response.ok) return { ok: false, reason: "failed" };
     return { ok: true };
-  });
+  } catch {
+    return { ok: false, reason: "failed" };
+  }
+}

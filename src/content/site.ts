@@ -102,7 +102,7 @@ export function paths(locale: Locale) {
       locale === "nl" ? `/diensten/${slug}` : `/en/services/${slug}`,
     project: (slug: CaseSlug) =>
       locale === "nl" ? `/cases/${slug}` : `/en/cases/${slug}`,
-    meet: `${map.contact}?intent=meet`,
+    meet: `${locale === "nl" ? "/" : "/en"}#kennismaking`,
     quote: `${map.contact}?intent=quote`,
   };
 }

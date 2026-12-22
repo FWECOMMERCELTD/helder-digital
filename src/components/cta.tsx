@@ -24,7 +24,7 @@ export function Cta({
     styles[variant],
     className,
   );
-  if (href.startsWith("#") || href.includes("?")) {
+  if (href.startsWith("#") || href.includes("#") || href.includes("?")) {
     return (
       <a href={href} className={classNames}>
         {children}

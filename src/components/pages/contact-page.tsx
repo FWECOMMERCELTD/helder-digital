@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Container, Crumbs, Shell } from "@/components/layout";
-import { BookingEmbed } from "@/components/booking";
-import { getCopy, BOOKING_LINK } from "@/content/site";
+import { CalInline } from "@/components/booking";
+import { getCopy } from "@/content/site";
 import { briefFromSearch } from "@/components/offer-board";
 import { sendInquiry } from "@/lib/inquiry";
 import type { Locale } from "@/content/types";
@@ -186,10 +186,10 @@ export function ContactPage({ locale }: { locale: Locale }) {
                   {copy.another}
                 </button>
               </div>
-            ) : mode === "meet" && BOOKING_LINK ? (
+            ) : mode === "meet" ? (
               <div className="mt-8">
                 <p className="mb-4 text-sm text-muted">{copy.meetText}</p>
-                <BookingEmbed calLink={BOOKING_LINK} />
+                <CalInline />
               </div>
             ) : (
               <form className="mt-8 space-y-4" onSubmit={submit} noValidate>

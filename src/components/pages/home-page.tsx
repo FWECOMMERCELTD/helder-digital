@@ -450,7 +450,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <Wave className="text-[#efe4d4]" />
       </section>
 
-      <section className="relative overflow-hidden bg-[#efe4d4]">
+      <section id="kennismaking" className="relative scroll-mt-20 overflow-hidden bg-[#efe4d4]">
         <Container className="relative pt-14 lg:pt-20">
           <div className="mx-auto max-w-5xl overflow-hidden rounded-[1.6rem] bg-white shadow-[0_24px_50px_-36px_rgba(28,26,23,0.35)]">
             <CalInline />
