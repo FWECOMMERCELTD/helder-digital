@@ -115,9 +115,7 @@ export function CasesPage({ locale }: { locale: Locale }) {
               </div>
             ) : null}
             {project.slug === "zondagsgevoel" ? (
-              <div className="min-h-0 flex-1 overflow-y-auto bg-[#f3eee6]">
-                <img src="/images/proof/zondagsgevoel-scroll.jpg" alt="" className="mx-auto block w-full max-w-3xl" />
-              </div>
+              <iframe title={project.name} src="/zondagsgevoel/index.html" className="min-h-0 w-full flex-1 bg-[#fdf8f3]" />
             ) : null}
           </div>
         </div>

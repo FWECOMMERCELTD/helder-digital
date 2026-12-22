@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Het Zondagsgevoel · Editie N° 01</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Work+Sans:wght@300;400;500&family=Caveat:wght@500;600;700&display=swap');
+
+:root{
+  --room:#FDF8F3; --perkament:#F7EDE5; --zand:#F2E3D5;
+  --pruim:#4A3A42; --pruim-zacht:#7C6A72;
+  --roos:#C2757F; --roos-waas:#F5E1E3; --roos-diep:#A85C68;
+  --salie:#9BB09C; --salie-waas:#E4EBE2; --salie-diep:#788F7C;
+  --lijn:rgba(74,58,66,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{background:var(--zand, #F2E3D5);color:var(--pruim, #4A3A42);font-family:'Work Sans',sans-serif;
+  font-weight:300;line-height:1.78;-webkit-font-smoothing:antialiased;}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:400;letter-spacing:-.015em;}
+a{color:inherit;}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+.hand{font-family:'Caveat',cursive;font-weight:700;}
+
+/* zonnetjespatroon */
+.patroon{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C2757F' stroke-opacity='.17' stroke-width='1.3' stroke-linecap='round'%3E%3Ccircle cx='36' cy='36' r='5.5'/%3E%3Cline x1='36' y1='24' x2='36' y2='27.5'/%3E%3Cline x1='36' y1='44.5' x2='36' y2='48'/%3E%3Cline x1='24' y1='36' x2='27.5' y2='36'/%3E%3Cline x1='44.5' y1='36' x2='48' y2='36'/%3E%3Cline x1='27.6' y1='27.6' x2='30' y2='30'/%3E%3Cline x1='42' y1='42' x2='44.4' y2='44.4'/%3E%3Cline x1='27.6' y1='44.4' x2='30' y2='42'/%3E%3Cline x1='42' y1='30' x2='44.4' y2='27.6'/%3E%3C/g%3E%3C/svg%3E");
+}
+.korrel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.23 0 0 0 0 0.26 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+.browserlink{text-align:center;font-size:12px;padding:16px;color:var(--pruim-zacht, #7C6A72);}
+.brief{max-width:680px;margin:0 auto 70px;background:var(--room, #FDF8F3);position:relative;border-radius:22px;overflow:hidden;
+  box-shadow:0 24px 70px rgba(74,58,66,.18);}
+.blok{position:relative;overflow:hidden;}
+
+/* ---------- cover ---------- */
+.cover{position:relative;aspect-ratio:4/5;overflow:hidden;}
+@media(min-width:620px){.cover{aspect-ratio:3/2;}}
+.cover img{filter:saturate(.96);}
+.cover::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(178deg,rgba(74,58,66,.42) 0%,rgba(74,58,66,.06) 38%,rgba(74,58,66,.55) 100%);}
+.cover-in{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;
+  justify-content:space-between;padding:26px 24px 28px;color:#fff;text-align:center;}
+@media(min-width:620px){.cover-in{padding:32px 40px 34px;}}
+.cover .titel{font-family:'Fraunces',serif;font-size:23px;letter-spacing:.02em;
+  display:flex;align-items:center;justify-content:center;gap:9px;}
+.cover .titel svg{width:23px;height:23px;}
+.cover .nr{font-family:'Fraunces',serif;font-size:clamp(52px,17vw,96px);line-height:.9;font-weight:300;}
+.cover .nr small{display:block;font-family:'Caveat',cursive;font-weight:700;font-size:22px;
+  letter-spacing:.04em;margin-bottom:2px;}
+.cover .datum{font-family:'Caveat',cursive;font-weight:700;font-size:21px;color:#fff;}
+.cover .thema{font-family:'Fraunces',serif;font-style:italic;font-size:16px;opacity:.92;margin-top:2px;}
+
+/* ---------- scheiding ---------- */
+.scheid{display:flex;align-items:center;gap:12px;padding:0 34px;}
+@media(min-width:620px){.scheid{padding:0 54px;}}
+.scheid .lijn{flex:1;height:1px;background:var(--lijn, rgba(74,58,66,.13));}
+.scheid svg{width:19px;height:19px;flex-shrink:0;}
+.golf{display:block;width:100%;height:22px;}
+.golf path{fill:currentColor;}
+
+/* ---------- intro ---------- */
+.intro{padding:36px 34px 34px;position:relative;}
+@media(min-width:620px){.intro{padding:44px 54px 40px;}}
+.intro p{font-size:17px;color:rgba(74,58,66,.9);}
+.intro p+p{margin-top:15px;}
+.intro p:first-of-type::first-letter{
+  font-family:'Fraunces',serif;font-weight:400;font-size:60px;line-height:.82;
+  float:left;margin:6px 11px 0 0;color:var(--roos, #C2757F);}
+.groet{font-family:'Caveat',cursive;font-weight:700;font-size:25px;color:var(--roos, #C2757F);
+  display:flex;align-items:center;gap:9px;margin-top:22px;}
+.groet svg{width:22px;height:22px;}
+
+/* ---------- inhoud ---------- */
+.inhoud{background:var(--salie-waas, #E4EBE2);padding:28px 34px 30px;}
+@media(min-width:620px){.inhoud{padding:32px 54px 34px;}}
+.inhoud .kopje{font-family:'Caveat',cursive;font-weight:700;font-size:21px;
+  color:var(--salie-diep, #788F7C);margin-bottom:12px;}
+.inhoud ol{list-style:none;counter-reset:r;}
+.inhoud li{counter-increment:r;display:flex;gap:13px;padding:7px 0;font-size:15px;
+  border-bottom:1px solid rgba(74,58,66,.09);}
+.inhoud li:last-child{border-bottom:none;}
+.inhoud li::before{content:counter(r);font-family:'Fraunces',serif;font-size:15px;
+  color:var(--roos, #C2757F);width:16px;flex-shrink:0;}
+.inhoud li b{font-weight:400;font-family:'Fraunces',serif;}
+.inhoud li span{color:var(--pruim-zacht, #7C6A72);}
+
+/* ---------- rubriek ---------- */
+.rubriek{padding:38px 34px 42px;position:relative;}
+@media(min-width:620px){.rubriek{padding:46px 54px 50px;}}
+.rubriek.room{background:var(--room, #FDF8F3);}
+.rubriek.perkament{background:var(--perkament, #F7EDE5);}
+.rubriek.roos{background:var(--roos-waas, #F5E1E3);}
+.rubriek.salie{background:var(--salie-waas, #E4EBE2);}
+
+.rnr{position:absolute;top:16px;right:26px;font-family:'Fraunces',serif;font-size:64px;
+  line-height:1;color:rgba(74,58,66,.07);font-weight:400;}
+@media(min-width:620px){.rnr{font-size:82px;right:44px;top:18px;}}
+.label{font-family:'Caveat',cursive;font-weight:700;font-size:21px;color:var(--roos, #C2757F);
+  display:flex;align-items:center;gap:9px;margin-bottom:6px;position:relative;z-index:2;}
+.label svg{width:18px;height:18px;}
+.rubriek h2{font-size:28px;line-height:1.18;margin-bottom:16px;position:relative;z-index:2;}
+@media(min-width:620px){.rubriek h2{font-size:32px;}}
+.rubriek p{font-size:16px;color:rgba(74,58,66,.87);}
+.rubriek p+p{margin-top:14px;}
+
+.foto{margin:20px 0;border-radius:16px;overflow:hidden;background:var(--zand, #F2E3D5);
+  box-shadow:0 12px 28px rgba(74,58,66,.13);}
+.foto.breed{aspect-ratio:3/2;}
+.foto.staand{aspect-ratio:4/5;max-width:330px;margin-left:auto;margin-right:auto;}
+
+/* receptkaart */
+.recept{background:var(--room, #FDF8F3);border:1px solid var(--roos, #C2757F);border-radius:18px;
+  padding:24px 22px;margin-top:24px;position:relative;box-shadow:0 10px 24px rgba(74,58,66,.08);}
+@media(min-width:620px){.recept{padding:28px 30px;}}
+.recept::before{content:"";position:absolute;inset:6px;border:1px solid rgba(194,117,127,.28);
+  border-radius:13px;pointer-events:none;}
+.recept .rk{font-family:'Caveat',cursive;font-weight:700;font-size:20px;color:var(--roos, #C2757F);
+  text-align:center;margin-bottom:14px;position:relative;z-index:2;}
+.recept ul{list-style:none;position:relative;z-index:2;}
+.recept ul li{font-size:15px;padding:6px 0;border-bottom:1px dotted rgba(74,58,66,.18);
+  display:flex;justify-content:space-between;gap:16px;}
+.recept ul li:last-child{border-bottom:none;}
+.recept .hoev{color:var(--roos, #C2757F);white-space:nowrap;font-size:14px;}
+.recept ol{margin:16px 0 0 18px;font-size:15.5px;position:relative;z-index:2;}
+.recept ol li{padding:7px 0;}
+.recept .deel{height:1px;background:rgba(74,58,66,.13);margin:18px 0 14px;position:relative;z-index:2;}
+
+/* tip */
+.tip{background:var(--room, #FDF8F3);border-left:3px solid var(--salie, #9BB09C);padding:17px 19px;
+  margin-top:22px;font-size:14.5px;color:var(--pruim-zacht, #7C6A72);border-radius:4px 16px 16px 4px;}
+.tip strong{font-weight:500;color:var(--pruim, #4A3A42);}
+.rubriek.room .tip{background:var(--perkament, #F7EDE5);}
+
+.invullen{background:#fff;border:1px dashed var(--roos, #C2757F);border-radius:14px;padding:17px 19px;
+  margin:20px 0;font-size:13.5px;color:var(--roos-diep, #A85C68);}
+
+/* gun jezelf, donker */
+.gun{background:var(--pruim, #4A3A42);color:var(--room, #FDF8F3);padding:44px 34px 48px;position:relative;overflow:hidden;}
+@media(min-width:620px){.gun{padding:52px 54px 56px;}}
+.gun .rnr{color:rgba(253,248,243,.09);}
+.gun .label{color:var(--roos-waas, #F5E1E3);}
+.gun h2{font-size:28px;margin-bottom:16px;}
+.gun p{font-size:16.5px;color:rgba(253,248,243,.88);}
+.gun p+p{margin-top:14px;}
+.gun .zonpatroon{position:absolute;inset:0;opacity:.5;}
+
+/* slot */
+.slot{padding:40px 34px 46px;text-align:center;background:var(--perkament, #F7EDE5);position:relative;}
+@media(min-width:620px){.slot{padding:46px 54px 52px;}}
+.slot .zon{width:30px;height:30px;margin:0 auto 14px;}
+.slot .tot{font-family:'Caveat',cursive;font-weight:700;font-size:27px;color:var(--roos, #C2757F);}
+.volgende{margin-top:22px;background:var(--room, #FDF8F3);border:1px solid var(--lijn, rgba(74,58,66,.13));border-radius:18px;
+  padding:20px 22px;font-size:14.5px;text-align:left;}
+.volgende .kopje{font-family:'Caveat',cursive;font-weight:700;font-size:19px;
+  color:var(--roos, #C2757F);margin-bottom:4px;}
+
+.voet{max-width:680px;margin:0 auto 60px;text-align:center;font-size:11.5px;
+  color:var(--pruim-zacht, #7C6A72);line-height:2;padding:0 22px;}
+
+/* handgetekende accenten */
+.krabbel{position:absolute;pointer-events:none;z-index:1;}
+.krabbel svg{width:100%;height:100%;}
+.k-tomaat{width:64px;height:64px;top:auto;bottom:22px;right:26px;transform:rotate(-8deg);opacity:.75;}
+.k-blad{width:70px;height:70px;top:96px;right:20px;transform:rotate(12deg);opacity:.6;}
+.k-kop{width:58px;height:58px;bottom:26px;left:24px;transform:rotate(-6deg);opacity:.6;}
+.k-tak{width:78px;height:78px;bottom:18px;right:22px;transform:rotate(-14deg);opacity:.55;}
+@media(max-width:560px){.krabbel{display:none;}}
+
+/* wist je dat */
+.weetje{background:var(--room, #FDF8F3);border:1px solid var(--lijn, rgba(74,58,66,.13));border-radius:18px;
+  padding:22px 22px 20px;margin-top:24px;position:relative;
+  box-shadow:0 8px 20px rgba(74,58,66,.07);}
+.weetje::before{content:"";position:absolute;top:-11px;left:50%;margin-left:-38px;width:76px;height:22px;
+  background:rgba(155,176,156,.42);transform:rotate(-2deg);}
+.weetje .wk{font-family:'Caveat',cursive;font-weight:700;font-size:21px;color:var(--salie-diep, #788F7C);
+  display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.weetje .wk svg{width:19px;height:19px;}
+.weetje p{font-size:15px;color:rgba(74,58,66,.84);}
+.weetje .bron{display:block;margin-top:9px;font-size:12.5px;color:var(--pruim-zacht, #7C6A72);font-style:italic;}
+
+/* handtekening */
+.handtekening{margin-top:8px;font-family:'Caveat',cursive;font-weight:700;
+  font-size:38px;color:var(--roos, #C2757F);line-height:1;transform:rotate(-3deg);display:inline-block;}
+.slot .handtekening{font-size:34px;margin-top:14px;}
+
+/* uitgelichte zin midden in een rubriek */
+.uitgelicht{margin:26px 0;padding:22px 24px;background:var(--room, #FDF8F3);border-radius:18px;
+  font-family:'Fraunces',serif;font-style:italic;font-size:19px;line-height:1.45;
+  color:var(--pruim, #4A3A42);position:relative;box-shadow:0 8px 22px rgba(74,58,66,.07);}
+.rubriek.room .uitgelicht{background:var(--perkament, #F7EDE5);}
+.uitgelicht::before{content:"";position:absolute;left:24px;top:-9px;width:44px;height:3px;
+  border-radius:3px;background:var(--roos, #C2757F);}
+@media(min-width:620px){.uitgelicht{font-size:20.5px;padding:26px 30px;}}
+
+/* sticker */
+.sticker{display:inline-flex;align-items:center;gap:7px;background:var(--salie, #9BB09C);color:#fff;
+  font-family:'Caveat',cursive;font-weight:700;font-size:17px;padding:4px 15px;border-radius:999px;
+  transform:rotate(-1.6deg);margin-bottom:12px;}
+.sticker svg{width:15px;height:15px;}
+.sticker.roos{background:var(--roos, #C2757F);}
+
+/* fijne stippellijn */
+.stippel{height:0;border-top:1px dashed rgba(74,58,66,.22);margin:24px 0;}
+
+/* leestijd */
+.leestijd{display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Caveat',cursive;font-weight:700;font-size:19px;color:var(--pruim-zacht, #7C6A72);
+  padding:16px 34px 0;}
+.leestijd svg{width:18px;height:18px;}
+
+/* ornament */
+.ornament{display:flex;align-items:center;justify-content:center;gap:9px;padding:6px 0 2px;opacity:.55;}
+.ornament svg{width:13px;height:13px;}
+.ornament .mid{width:17px;height:17px;opacity:1;}
+
+/* receptmeta */
+.rmeta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;position:relative;z-index:2;}
+.rmeta span{display:flex;align-items:center;gap:6px;background:var(--perkament, #F7EDE5);
+  border-radius:999px;padding:6px 14px;font-size:13px;color:var(--pruim-zacht, #7C6A72);}
+.rmeta svg{width:14px;height:14px;}
+
+/* onthouden */
+.onthoud{background:var(--roos-waas, #F5E1E3);border-radius:18px;padding:24px 22px;margin-top:26px;text-align:left;}
+.onthoud .ok{font-family:'Caveat',cursive;font-weight:700;font-size:21px;color:var(--roos-diep, #A85C68);
+  display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.onthoud .ok svg{width:19px;height:19px;}
+.onthoud ul{list-style:none;}
+.onthoud li{display:flex;gap:11px;padding:7px 0;font-size:15px;align-items:flex-start;}
+.onthoud li svg{width:15px;height:15px;flex-shrink:0;margin-top:5px;}
+
+/* deelregel */
+.deelregel{margin-top:22px;font-size:14px;color:var(--pruim-zacht, #7C6A72);font-style:italic;}
+
+.k-bloem{width:66px;height:66px;bottom:auto;top:88px;right:22px;transform:rotate(9deg);opacity:.6;}
+.k-schoen{width:66px;height:66px;bottom:24px;left:26px;transform:rotate(-7deg);opacity:.6;}
+
+/* tweede plek, compact */
+.tweede-plek{background:var(--room, #FDF8F3);border:1px solid var(--lijn, rgba(74,58,66,.14));
+  border-radius:18px;padding:20px 20px 18px;margin-top:24px;}
+.tweede-plek .kopje{font-family:'Caveat',cursive;font-weight:700;font-size:19px;
+  color:var(--roos, #C2757F);display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.tweede-plek .kopje svg{width:17px;height:17px;}
+.tweede-plek h3{font-family:'Fraunces',serif;font-weight:400;font-size:20px;line-height:1.25;margin-bottom:8px;}
+.tweede-plek p{font-size:15px;color:rgba(74,58,66,.85);}
+.tweede-plek .prak{margin-top:12px;padding-top:12px;border-top:1px solid rgba(74,58,66,.1);
+  font-size:13.5px;color:var(--pruim-zacht, #7C6A72);}
+</style>
+
+</head>
+<body>
+
+<div class="browserlink">Deze mail niet goed leesbaar? <a href="index.html">Bekijk hem in je browser</a></div>
+
+<div class="brief">
+
+  <!-- COVER -->
+  <div class="cover">
+    <img src="beelden/ed1-cover.jpg" alt="">
+    <div class="cover-in">
+      <div class="titel">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="#fff" stroke-width="1.5"/><g stroke="#F5E1E3" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="2.4" x2="12" y2="4.3"/><line x1="12" y1="19.7" x2="12" y2="21.6"/><line x1="2.4" y1="12" x2="4.3" y2="12"/><line x1="19.7" y1="12" x2="21.6" y2="12"/><line x1="5" y1="5" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19" y2="19"/><line x1="5" y1="19" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19" y2="5"/></g></svg>
+        Het Zondagsgevoel
+      </div>
+      <div>
+        <div class="nr"><small>editie</small>N&deg; 01</div>
+      </div>
+      <div>
+        <div class="datum">zondag 16 augustus</div>
+        <div class="thema">midden in de tomatentijd</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="blok korrel intro">
+    <p>Goedemorgen! Dit is de allereerste brief, en eerlijk? We zijn een beetje zenuwachtig. Zit je er nog wat slaperig bij, met je handen om een warme kop koffie? Perfect. Precies zo hoort het.</p>
+    <p>Het is nog volop zomer, en toch is er iets veranderd. Vorige week zaten we om negen uur 's avonds nog buiten, en ineens dachten we: hé, het licht is anders. Lager, goudener, zachter. Van herfst is nog geen sprake, maar de zomer weet stiekem dat hij niet blijft.</p>
+    <p>En juist dát maakt deze weken zo mooi. Alles is er nog, en tegelijk weet je: het duurt niet lang meer. Daar gaat deze brief over. Over een gerecht waar de tomaten nu écht perfect voor zijn, over een tuin in Gent waar je zomaar een hele ochtend kwijtraakt, en over een paar kleine dingen om jezelf te gunnen.</p>
+    <p>Neem er lekker de tijd voor. De koffie mag gerust koud worden.</p>
+    <div class="groet">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="#C2757F" stroke-width="1.5"/><g stroke="#9BB09C" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="2.6" x2="12" y2="4.4"/><line x1="12" y1="19.6" x2="12" y2="21.4"/><line x1="2.6" y1="12" x2="4.4" y2="12"/><line x1="19.6" y1="12" x2="21.4" y2="12"/></g></svg>
+      Fijne zondag
+    </div>
+    <div class="handtekening">Het Zondagsgevoel</div>
+  </div>
+
+  <!-- INHOUD -->
+  <div class="leestijd">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#7C6A72" stroke-width="1.5"/><path d="M12 7.5V12l3 2" stroke="#7C6A72" stroke-width="1.5" stroke-linecap="round"/></svg>
+    tien minuten lezen, neem je koffie mee
+  </div>
+
+  <div class="inhoud">
+    <div class="kopje">wat er deze week in staat</div>
+    <ol>
+      <li><span></span><b>Aan tafel</b><span>&nbsp;· geroosterde tomaten met burrata</span></li>
+      <li><b>De plek van de week</b><span>&nbsp;&middot; twee adresjes, in Vlaanderen en Nederland</span></li>
+      <li><b>Voor jezelf</b><span>&nbsp;· vijf minuten voor je huid</span></li>
+      <li><b>Een gezond ideetje</b><span>&nbsp;· tien minuten na het eten</span></li>
+      <li><b>Gun jezelf</b><span>&nbsp;· eet één keer buiten</span></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div class="blok korrel rubriek room">
+    <div class="rnr">01</div>
+    <div class="krabbel k-tomaat"><svg viewBox="0 0 64 64" fill="none"><path d="M32 19c9.6 0 17 6.6 16.6 15.4C48.2 44 41 51 32 51c-9.2 0-16.4-7.2-16.6-16.4C15.2 25.4 22.6 19 32 19z" stroke="#C2757F" stroke-width="1.7" stroke-linecap="round"/><path d="M32 19c-1.4-3.4-4.4-5-4.4-5s3.6-.4 5.4 1.6" stroke="#788F7C" stroke-width="1.7" stroke-linecap="round"/><path d="M26 17.4c-2.8-1.2-6 0-6 0s2 2.6 5.2 2.6M38.4 17.6c2.6-1.6 6-.8 6-.8s-1.6 2.8-4.8 3.2" stroke="#788F7C" stroke-width="1.7" stroke-linecap="round"/><path d="M24 30c-1.6 2.4-2 5.4-1.2 8" stroke="#C2757F" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></svg></div>
+    <div class="label">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 20c0-7 2.7-12 6-12s6 5 6 12" stroke="#C2757F" stroke-width="1.5"/><path d="M4 20h16" stroke="#C2757F" stroke-width="1.5" stroke-linecap="round"/></svg>
+      aan tafel
+    </div>
+    <div class="sticker roos"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>nu op hun best</div>
+    <h2>Geroosterde tomaten met burrata en oud brood</h2>
+
+    <div class="foto breed"><img src="beelden/ed1-tafel.jpg" alt=""></div>
+
+    <p>Er is één week in augustus waarin de tomaten op hun allerbest zijn, en meestal heb je het zelf niet eens door. Tot de marktkramer zegt: "Neem die maar mee, hoor. Morgen zijn ze weg." Ze zijn zwaar in je hand, ze ruiken echt ergens naar, en ze kosten bijna niets. Die week is nu.</p>
+    <p>Het fijne aan dit gerecht? Het vraagt bijna niets van je. Oven aan, wat snijwerk, en dan doet de oven de rest terwijl jij lekker iets anders gaat doen. Drie kwartier later zet je iets op tafel waar het even stil van wordt.</p>
+    <div class="uitgelicht">Het geheim zit niet in de tomaten maar in het brood.</div>
+    <p>Neem brood van gisteren, of zelfs van eergisteren. Dat zuigt al dat lekkere sap op zonder uit elkaar te vallen. Vers brood wordt pap, hoe lekker het op zichzelf ook is. Dat hebben we één keer moeten ondervinden, en dat was zonde van de burrata.</p>
+
+    <div class="recept">
+      <div class="rmeta">
+        <span><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#7C6A72" stroke-width="1.5"/><path d="M12 7.5V12l3 2" stroke="#7C6A72" stroke-width="1.5" stroke-linecap="round"/></svg>50 minuten</span>
+        <span><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="#7C6A72" stroke-width="1.5"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke="#7C6A72" stroke-width="1.5" stroke-linecap="round"/><path d="M16 6.5a2.8 2.8 0 010 5.4M17.5 19c0-2.2-.8-3.9-2-5" stroke="#7C6A72" stroke-width="1.5" stroke-linecap="round"/></svg>2 personen</span>
+        <span><svg viewBox="0 0 24 24" fill="none"><path d="M7 3v7M10 3v7M7 10c0 1.6-1.4 2-1.4 2S5 20 5.6 21h2.8C9 20 8.4 12 8.4 12S7 11.6 7 10z" stroke="#7C6A72" stroke-width="1.4" stroke-linecap="round"/><path d="M16.5 3c-1.4 1.6-1.8 4-1.4 6.4.2 1.2 1 1.6 1 1.6S15.4 20 16 21h2c.6-1 .2-14.6.2-18z" stroke="#7C6A72" stroke-width="1.4" stroke-linecap="round"/></svg>weinig werk</span>
+      </div>
+      <div class="rk">voor twee personen</div>
+      <ul>
+        <li>Trostomaten, in helften <span class="hoev">600 g</span></li>
+        <li>Oud brood, in grove brokken <span class="hoev">4 sneden</span></li>
+        <li>Burrata <span class="hoev">1 bol</span></li>
+        <li>Knoflook, geplet <span class="hoev">3 tenen</span></li>
+        <li>Olijfolie <span class="hoev">4 el</span></li>
+        <li>Verse tijm <span class="hoev">enkele takjes</span></li>
+        <li>Zout en zwarte peper <span class="hoev">naar smaak</span></li>
+      </ul>
+      <div class="deel"></div>
+      <div class="rk" style="margin-bottom:6px;">zo maak je het</div>
+      <ol>
+        <li>Verwarm de oven voor op 200 graden.</li>
+        <li>Leg de tomaten met de snijkant naar boven in een ovenschaal. Voeg de knoflook en de tijm toe, giet er de helft van de olie over, en bestrooi royaal met zout en peper.</li>
+        <li>Rooster veertig minuten. De randen mogen donker worden, dat is waar de smaak zit. Kijk niet te vroeg.</li>
+        <li>Verdeel de laatste tien minuten de brokken brood eromheen en besprenkel ze met de rest van de olie.</li>
+        <li>Haal de schaal uit de oven, scheur de burrata er meteen boven open en laat hem smelten in de warmte. Zet hem meteen op tafel, midden tussen jullie in.</li>
+      </ol>
+    </div>
+
+
+    
+
+  <div style="color:var(--perkament, #F7EDE5);"><svg class="golf" viewBox="0 0 1200 22" preserveAspectRatio="none"><path d="M0 22 C 180 2, 340 22, 520 11 C 700 0, 860 20, 1040 12 C 1120 8, 1170 17, 1200 14 L1200 22 Z"/></svg></div>
+
+  <!-- 2 -->
+  <div class="blok korrel rubriek perkament">
+    <div class="rnr">02</div>
+    <div class="krabbel k-bloem"><svg viewBox="0 0 66 66" fill="none"><path d="M33 34v20" stroke="#788F7C" stroke-width="1.6" stroke-linecap="round"/><path d="M33 44c-4 0-7-2.6-7-2.6s3-2.4 7-2.4M33 40c4 0 7 2.4 7 2.4s-3 2.6-7 2.6" stroke="#788F7C" stroke-width="1.4" stroke-linecap="round"/><circle cx="33" cy="26" r="4.4" stroke="#C2757F" stroke-width="1.6"/><path d="M33 21.6c1.4-4 5.4-4.6 5.4-4.6s.6 4-3 5.6M33 30.4c-1.4 4-5.4 4.6-5.4 4.6s-.6-4 3-5.6M28.6 26c-4-1.4-4.6-5.4-4.6-5.4s4-.6 5.6 3M37.4 26c4 1.4 4.6 5.4 4.6 5.4s-4 .6-5.6-3" stroke="#C2757F" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="krabbel k-blad"><svg viewBox="0 0 70 70" fill="none"><path d="M20 52C18 38 26 22 48 17c2 20-8 33-28 35z" stroke="#788F7C" stroke-width="1.7" stroke-linecap="round"/><path d="M20 52C26 44 34 32 46 22" stroke="#788F7C" stroke-width="1.4" stroke-linecap="round"/><path d="M28 42c3-1 7-1 9 0M33 34c3-1.4 6.4-1.6 9-.6" stroke="#788F7C" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></div>
+    <div class="label">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 4c-3.6 0-6 2.6-6 6 0 4.4 6 10 6 10s6-5.6 6-10c0-3.4-2.4-6-6-6z" stroke="#C2757F" stroke-width="1.5"/><circle cx="12" cy="10" r="2" stroke="#C2757F" stroke-width="1.5"/></svg>
+      de plek van de week
+    </div>
+    <div class="sticker"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4c-3.4 0-5.6 2.4-5.6 5.6C6.4 13.8 12 19.6 12 19.6s5.6-5.8 5.6-10C17.6 6.4 15.4 4 12 4z" stroke="#fff" stroke-width="1.7"/></svg>Vlaanderen &middot; Gent</div>
+    <h2>Brunch in de tuin van Alix</h2>
+
+    <div class="foto breed"><img src="beelden/ed1-plek.jpg" alt=""></div>
+
+    <p>Aan de Kortrijksesteenweg rijd je er duizend keer voorbij zonder het te weten. Een gevel zoals er zoveel zijn. En dan ga je door de poort, en ineens sta je in een tuin waar je niets van zag: oude ceders, gras dat doorloopt tot tegen de bomen, en een kerktoren die er net bovenuit piept.</p>
+    <p>Onder de witte doeken hangen lichtjes, ook overdag. Er staan van die lange houten tafels waar je vanzelf naast iemand belandt die je niet kent. En achterin een oud tuinhuisje met glazen ruitjes, waar het altijd net wat warmer is.</p>
+    <div class="uitgelicht">Een tuin midden in de stad waar je vanaf de straat niets van ziet.</div>
+    <p>Ze doen er brunch, en eerlijk: daar is zo'n tuin ook precies voor gemaakt. Ga vroeg, neem er de tijd voor, en reserveer even vooraf. Wij zetten hem deze maand op onze lijst. Ben jij er eerder dan wij? Laat het vooral weten.</p>
+    <div class="weetje">
+      <div class="wk">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#788F7C" stroke-width="1.5"/><path d="M12 11v5.5" stroke="#788F7C" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1" fill="#788F7C"/></svg>
+        wist je dat
+      </div>
+      <p>Dit herenhuis was vroeger de huisartsenpraktijk van de vader van oprichtster Alix Aelterman. Waar patiënten in de wachtkamer zaten, zit jij nu aan de brunch in de verborgen stadstuin.</p>
+    </div>
+
+
+    <div class="tweede-plek">
+      <div class="kopje"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4c-3.4 0-5.6 2.4-5.6 5.6C6.4 13.8 12 19.6 12 19.6s5.6-5.8 5.6-10C17.6 6.4 15.4 4 12 4z" stroke="#C2757F" stroke-width="1.6"/><circle cx="12" cy="9.4" r="1.9" stroke="#9BB09C" stroke-width="1.6"/></svg> en in Nederland</div>
+      <h3>Buiten bij de Sluis, Utrecht</h3>
+      <div class="foto breed"><img src="beelden/ed1-sluis.jpg" alt=""></div>
+      <p>Een wit sluiswachtershuisje aan het Amsterdam-Rijnkanaal, aan het eind van
+         een oude wetering. Je moet het weten om het te vinden, en dat is precies wat
+         het zo fijn maakt. Ze koken er met wat er in de buurt groeit, en je zit er
+         met je voeten bijna in het water.</p>
+      <p>Ga op een namiddag als de zon over het kanaal staat. Neem er de tijd voor,
+         want haasten past hier niet.</p>
+
+      <div class="weetje" style="margin-top:16px;">
+        <div class="wk">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#788F7C" stroke-width="1.5"/><path d="M12 11v5.5" stroke="#788F7C" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1" fill="#788F7C"/></svg>
+          wist je dat
+        </div>
+        <p>De Vleutense Wetering was in de vroege middeleeuwen een van de belangrijkste
+           handelsroutes tussen Utrecht en het westen, lang voordat de Domtoren er stond.
+           In de jaren dertig werd een groot deel gedempt. Wat overbleef eindigt precies
+           hier, bij dit witte huisje.</p>
+      </div>
+
+      <div class="prak">
+        Buiten bij de Sluis &middot; Oude Vleutenseweg 2, 3541 BE Utrecht<br>
+        Elke dag open, behalve op maandag.
+      </div>
+    </div>
+    <div class="tip">
+      <strong>Goed om te weten</strong><br>
+      Alix, Maison d&#39;Amis &middot; Kortrijksesteenweg 206, 9000 Gent &middot; 09 328 94 38<br>
+      Op maandag gesloten. Reserveren via alix.gent, zeker voor de brunch in het weekend.<br>
+      Parkeren kan in de buurtstraten. Vanaf Gent-Sint-Pieters is het een kwartier wandelen.
+    </div>
+
+
+    </div>
+  <div class="ornament"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="#9BB09C" stroke-width="1.5"/><g stroke="#9BB09C" stroke-width="1.5" stroke-linecap="round" opacity=".75"><line x1="12" y1="3" x2="12" y2="4.8"/><line x1="12" y1="19.2" x2="12" y2="21"/><line x1="3" y1="12" x2="4.8" y2="12"/><line x1="19.2" y1="12" x2="21" y2="12"/></g></svg><span class="mid" style="display:inline-block;width:17px;height:17px;"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="#C2757F" stroke-width="1.5"/><g stroke="#C2757F" stroke-width="1.5" stroke-linecap="round" opacity=".75"><line x1="12" y1="3" x2="12" y2="4.8"/><line x1="12" y1="19.2" x2="12" y2="21"/><line x1="3" y1="12" x2="4.8" y2="12"/><line x1="19.2" y1="12" x2="21" y2="12"/></g></svg></span><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="#9BB09C" stroke-width="1.5"/><g stroke="#9BB09C" stroke-width="1.5" stroke-linecap="round" opacity=".75"><line x1="12" y1="3" x2="12" y2="4.8"/><line x1="12" y1="19.2" x2="12" y2="21"/><line x1="3" y1="12" x2="4.8" y2="12"/><line x1="19.2" y1="12" x2="21" y2="12"/></g></svg></div>
+
+  <!-- 3 -->
+  <div class="blok korrel rubriek roos">
+    <div class="rnr">03</div>
+    <div class="krabbel k-kop"><svg viewBox="0 0 58 58" fill="none"><path d="M14 24h26v11c0 6-5.4 10-13 10s-13-4-13-10V24z" stroke="#C2757F" stroke-width="1.7" stroke-linecap="round"/><path d="M40 27h4.6c2.6 0 4.4 1.8 4.4 4.2 0 2.6-1.8 4.4-4.4 4.4H40" stroke="#C2757F" stroke-width="1.7" stroke-linecap="round"/><path d="M12 48h32" stroke="#C2757F" stroke-width="1.7" stroke-linecap="round"/><path d="M22 16c1.6-2 .4-3.6-.2-5M30 15c1.8-2.2.6-4-.2-5.4" stroke="#9BB09C" stroke-width="1.5" stroke-linecap="round" opacity=".8"/></svg></div>
+    <div class="label">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#A85C68" stroke-width="1.5"/><path d="M12 8v4l3 2" stroke="#A85C68" stroke-width="1.5" stroke-linecap="round"/></svg>
+      voor jezelf
+    </div>
+    <h2>Vijf minuten voor je huid na de zomer</h2>
+
+    <div class="foto staand"><img src="beelden/ed1-jezelf.jpg" alt=""></div>
+
+    <p>Je huid heeft de afgelopen maanden heel wat zon te verduren gehad, en dat merk je nu pas goed. Ze voelt droger aan, de kleur is wat vlekkerig geworden, en die crème die in juni nog prima beviel? Die lijkt ineens veel te licht.</p>
+    <p>En dan denk je al snel: ik moet iets nieuws kopen. Maar meestal is dat helemaal niet nodig. Wat je wél nodig hebt is warmte en een beetje tijd. En die heb je allebei gewoon in huis.</p>
+    <p>Doe je crème op een licht vochtige huid in plaats van een droge. Dus meteen na het wassen, als je gezicht nog een beetje nat is. Warm de crème eerst tussen je handpalmen op tot ze zacht wordt. Breng haar daarna aan met je vlakke handen, niet met je vingertoppen.</p>
+    <div class="stippel"></div>
+    <p>En dan komt het stukje dat écht het verschil maakt. Leg je handpalmen dertig seconden lang op je gezicht en druk heel zachtjes aan. Niet wrijven, niet masseren. Gewoon even blijven. De crème trekt beter in door je eigen warmte, en jij hebt een half minuutje waarin je even helemaal niets hoeft.</p>
+
+    <div class="tip"><strong>Als je er één ding uithaalt:</strong> die dertig seconden. De rest is techniek, dit is het moment.</div>
+  </div>
+
+  <div class="ornament"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="#9BB09C" stroke-width="1.5"/><g stroke="#9BB09C" stroke-width="1.5" stroke-linecap="round" opacity=".75"><line x1="12" y1="3" x2="12" y2="4.8"/><line x1="12" y1="19.2" x2="12" y2="21"/><line x1="3" y1="12" x2="4.8" y2="12"/><line x1="19.2" y1="12" x2="21" y2="12"/></g></svg><span class="mid" style="display:inline-block;width:17px;height:17px;"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="#C2757F" stroke-width="1.5"/><g stroke="#C2757F" stroke-width="1.5" stroke-linecap="round" opacity=".75"><line x1="12" y1="3" x2="12" y2="4.8"/><line x1="12" y1="19.2" x2="12" y2="21"/><line x1="3" y1="12" x2="4.8" y2="12"/><line x1="19.2" y1="12" x2="21" y2="12"/></g></svg></span><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="#9BB09C" stroke-width="1.5"/><g stroke="#9BB09C" stroke-width="1.5" stroke-linecap="round" opacity=".75"><line x1="12" y1="3" x2="12" y2="4.8"/><line x1="12" y1="19.2" x2="12" y2="21"/><line x1="3" y1="12" x2="4.8" y2="12"/><line x1="19.2" y1="12" x2="21" y2="12"/></g></svg></div>
+
+  <!-- 4 -->
+  <div class="blok korrel rubriek salie">
+    <div class="rnr">04</div>
+    <div class="krabbel k-schoen"><svg viewBox="0 0 66 66" fill="none"><path d="M14 42c0-4 1.4-9 2.6-11.4.8-1.6 3-1.4 3.6.2l1.4 3.6c3.6-.6 6.6 1.2 9.6 3 3 1.8 7 2.6 11 2.8 2.6.2 4.4 1 4.4 3.2 0 2-1.6 3.2-4 3.2H18c-2.4 0-4-1.6-4-4.6z" stroke="#788F7C" stroke-width="1.6" stroke-linecap="round"/><path d="M22 38c1.6 1 3 2.2 4 3.4M28 39.6c1.6 1.2 3 2.2 4.6 3" stroke="#788F7C" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></svg></div>
+    <div class="krabbel k-tak"><svg viewBox="0 0 78 78" fill="none"><path d="M18 62C26 48 34 32 56 20" stroke="#788F7C" stroke-width="1.7" stroke-linecap="round"/><path d="M30 44c-4-3-9-2.6-9-2.6s2 4.6 6.4 5.4M38 33c-2.6-4.4-7.4-5.6-7.4-5.6s.4 5 4 7.4M44 39c4.6-1.4 8.6 1 8.6 1s-3.4 3.6-7.8 2.8M48 27c3.6-3 8.6-2 8.6-2s-1.6 4.8-6 5.6" stroke="#788F7C" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="label">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 19c4-1 7-4 8-8" stroke="#788F7C" stroke-width="1.5" stroke-linecap="round"/><path d="M13 11c3-2 6-1 6-1s-.5 4-4 5c-2.4.7-4-1-4-1s.6-2 2-3z" stroke="#788F7C" stroke-width="1.5"/></svg>
+      een gezond ideetje
+    </div>
+    <div class="sticker"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="1.7"/><path d="M12 7.6V12l3 2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>tien minuten, meer niet</div>
+    <h2>Tien minuten na het eten</h2>
+
+    <div class="foto breed"><img src="beelden/ed1-wandel.jpg" alt=""></div>
+
+    <p>Deze is zó simpel dat je hem bijna niet gelooft. Ga na het avondeten tien minuutjes naar buiten. Niet sporten, niet stevig doorstappen. Gewoon rustig een rondje om, of tot aan de brievenbus en terug.</p>
+    <div class="uitgelicht">Zo simpel dat je hem bijna niet gelooft.</div>
+    <p>Het fijne eraan? Je hoeft er niets voor te regelen. Geen sportkleren, geen tijd vrijmaken, geen goed voornemen dat in januari begint en half februari alweer stilvalt. Je staat gewoon op van tafel en loopt de deur uit.</p>
+    <p>Wat het doet? Dat merk je pas na een week of twee. De avond voelt ineens langer. En als je daarna gaat zitten, is je hoofd een stuk rustiger.</p>
+    <p>Augustus is daar de beste maand voor. Het is nog lang licht na het eten, de hitte van de dag is eruit, en de tuinen geuren rond dit uur op hun sterkst.</p>
+
+    <div class="tip"><strong>Doe het niet alleen als het uitkomt.</strong> Doe het elke avond deze week, ook als het regent. Na zeven keer denk je er niet meer over na, en dat is precies de bedoeling.</div>
+  </div>
+
+  <!-- 5 -->
+  <div class="blok gun">
+    <div class="zonpatroon patroon"></div>
+    <div class="rnr">05</div>
+    <div class="label" style="position:relative;z-index:3;">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-9.3C5 8 7 6 9.4 6c1.3 0 2.2.7 2.6 1.7C12.4 6.7 13.3 6 14.6 6 17 6 19 8 19 10.7 19 15.6 12 20 12 20z" stroke="#F5E1E3" stroke-width="1.5"/></svg>
+      gun jezelf
+    </div>
+    <h2 style="position:relative;z-index:3;">Eet één keer buiten deze week</h2>
+    <div class="foto breed" style="position:relative;z-index:3;margin:4px 0 22px;"><img src="beelden/ed1-buiten.jpg" alt=""></div>
+    <div style="position:relative;z-index:3;">
+      <p>Niet uit eten. Gewoon buiten.</p>
+      <p>Je ontbijt op de stoep voor de deur. Je koffie op een stoel in de tuin. Je bord op een bankje in het park, met de krant erbij die je toch al had meegenomen.</p>
+      <p>Het duurt geen minuut langer dan binnen eten, en toch voelt het tien keer zo ruim. Je hoort dingen die je binnen nooit hoort. En je eet vanzelf wat trager, zonder dat je er moeite voor doet.</p>
+      <p>Dit zijn precies de weken waarin het zomaar kan, zonder jas en zonder gedoe. In oktober denk je hier met weemoed aan terug. Doe het dus nu. Drie keer, als het lukt.</p>
+    </div>
+  </div>
+
+  <!-- SLOT -->
+  <div class="blok korrel slot">
+    <svg class="zon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="#C2757F" stroke-width="1.4"/><g stroke="#9BB09C" stroke-width="1.4" stroke-linecap="round"><line x1="12" y1="2.4" x2="12" y2="4.3"/><line x1="12" y1="19.7" x2="12" y2="21.6"/><line x1="2.4" y1="12" x2="4.3" y2="12"/><line x1="19.7" y1="12" x2="21.6" y2="12"/><line x1="5" y1="5" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19" y2="19"/><line x1="5" y1="19" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19" y2="5"/></g></svg>
+    <div class="foto breed" style="margin:0 0 24px;"><img src="beelden/rubriek-5-gun-jezelf.jpg" alt=""></div>
+    <div class="tot">Tot volgende zondag!</div>
+    <div class="handtekening">x</div>
+    <div class="onthoud">
+      <div class="ok">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16l-5-3.4L7 20V4z" stroke="#A85C68" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        deze week onthouden
+      </div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#C2757F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tomaten roosteren, oud brood erbij, burrata erover.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#C2757F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Crème op een vochtige huid, dan dertig seconden je handen erop.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#C2757F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tien minuten naar buiten na het avondeten. Elke avond.</span></li>
+      </ul>
+      <div class="deelregel">Ken je iemand die dit ook leuk zou vinden? Stuur deze brief gerust door.</div>
+    </div>
+
+    <div class="volgende">
+      <div class="kopje">volgende week in editie N&deg; 02</div>
+      Wat je met een overvloed aan courgettes doet, een straat waar je met opzet zou moeten verdwalen, en waarom de laatste zomeravonden de beste zijn om buiten te blijven zitten.
+    </div>
+  </div>
+
+</div>
+
+<div class="voet">
+  <a href="index.html">Het Zondagsgevoel</a> &nbsp;&middot;&nbsp; zondagsgevoel.com<br>
+  Je ontvangt deze mail omdat je abonnee bent &nbsp;&middot;&nbsp; Uitschrijven kan met één klik &nbsp;&middot;&nbsp; Privacybeleid<br>
+  FW Ecommerce Ltd &middot; Ondernemingsnummer 17001632
+</div>
+
+</body>
+</html>
