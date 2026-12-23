@@ -111,7 +111,7 @@ export function CasesPage({ locale }: { locale: Locale }) {
             ) : null}
             {project.slug === "kastor" ? (
               <div className="min-h-0 flex-1 overflow-y-auto bg-[#f6f1e8]">
-                <img src="/images/proof/kastor-scroll.jpg" alt="" className="mx-auto block w-full max-w-3xl" />
+                <img src="/images/proof/kastor-scroll-v3.jpg" alt="" className="mx-auto block w-full max-w-3xl" />
               </div>
             ) : null}
             {project.slug === "zondagsgevoel" ? (
